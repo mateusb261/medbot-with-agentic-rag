@@ -1,0 +1,111 @@
+version: "3.9"
+
+# MedBot — Stack completa
+# Serviços: Ollama (LLM), ChromaDB, API FastAPI, Interface Streamlit
+#
+# Uso rápido:
+#   docker-compose up -d
+#   docker-compose exec ollama ollama pull llama3.2:3b
+#   docker-compose exec api python scripts/ingest_all.py
+
+services:
+
+  # ── Servidor Ollama (LLM self-hosted) ──────────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: medbot_ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    # Para usar GPU NVIDIA: descomente as linhas abaixo
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  # ── Modelo Ollama (pull automático na primeira execução) ────────────────────
+  ollama-setup:
+    image: ollama/ollama:latest
+    container_name: medbot_ollama_setup
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    entrypoint: >
+      sh -c "
+        echo 'Baixando modelo llama3.2:3b...' &&
+        ollama pull llama3.2:3b &&
+        echo 'Modelo pronto!'
+      "
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: "no"
+
+  # ── API FastAPI ─────────────────────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: medbot_api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_API_URL=http://ollama:11434
+      - OLLAMA_MODEL=llama3.2:3b
+      - CHROMA_DIR=/app/chroma_db
+    volumes:
+      - chroma_data:/app/chroma_db
+      - ./data:/app/data:ro
+    depends_on:
+      ollama:
+        condition: service_healthy
+    command: >
+      sh -c "
+        echo 'Aguardando Ollama...' &&
+        python scripts/ingest_all.py --docs-dir /app/data/sample_docs &&
+        uvicorn api.main:app --host 0.0.0.0 --port 8000 --reload
+      "
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ── Interface Streamlit ─────────────────────────────────────────────────────
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: medbot_streamlit
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    environment:
+      - OLLAMA_API_URL=http://ollama:11434
+      - OLLAMA_MODEL=llama3.2:3b
+      - CHROMA_DIR=/app/chroma_db
+    volumes:
+      - chroma_data:/app/chroma_db
+    depends_on:
+      api:
+        condition: service_healthy
+    command: streamlit run app/streamlit_app.py --server.port 8501 --server.address 0.0.0.0
+
+volumes:
+  ollama_data:
+    driver: local
+  chroma_data:
+    driver: local

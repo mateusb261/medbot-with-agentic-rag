@@ -1,0 +1,66 @@
+ESPECIALIDADES MÉDICAS — CLÍNICA SAÚDE INTEGRAL
+
+== Especialidades disponíveis ==
+A Clínica Saúde Integral oferece atendimento nas seguintes especialidades:
+
+CLÍNICA MÉDICA E ATENÇÃO PRIMÁRIA
+- Clínica Geral / Medicina de Família
+- Geriatria (atendimento para maiores de 60 anos)
+- Medicina do Trabalho
+
+CARDIOLOGIA
+- Consultas e avaliação cardiovascular
+- Eletrocardiograma (ECG) — sem encaminhamento
+- Ecocardiograma e Holter 24h — com pedido médico
+- Teste ergométrico
+
+ORTOPEDIA E TRAUMATOLOGIA
+- Avaliação de fraturas, lesões e doenças ósseas
+- Infiltrações e bloqueios
+- Laudos para afastamento e perícia
+
+GINECOLOGIA E OBSTETRÍCIA
+- Consultas de rotina e pré-natal
+- Colposcopia e coleta de Papanicolau
+- Ultrassonografia obstétrica e pélvica
+- Planejamento familiar
+
+PEDIATRIA
+- Atendimento de 0 a 12 anos
+- Puericultura e acompanhamento do desenvolvimento
+- Vacinação (calendário SBP)
+
+DERMATOLOGIA
+- Consultas, biópsias e tratamentos clínicos
+- Dermatoscopia
+- Procedimentos estéticos não cobertos por plano de saúde
+
+PSICOLOGIA E PSIQUIATRIA
+- Avaliação e tratamento de transtornos mentais
+- Psicoterapia individual (particular e alguns convênios)
+- Laudos e pareceres psicológicos
+
+NUTRIÇÃO
+- Avaliação nutricional e plano alimentar
+- Acompanhamento de doenças crônicas (diabetes, obesidade)
+
+FISIOTERAPIA
+- Reabilitação ortopédica e neurológica
+- RPG, pilates clínico e hidroterapia
+
+== Exames realizados na clínica ==
+- Raio-X digital
+- Ultrassonografia (abdominal, pélvica, obstétrica, articular)
+- Eletrocardiograma
+- Espirometria
+- Exames laboratoriais completos (sangue, urina, fezes, culturas)
+
+== Necessidade de encaminhamento ==
+Clínica geral, geriatria e medicina do trabalho: sem encaminhamento.
+Demais especialidades: indicado ter encaminhamento, mas não obrigatório para consulta particular.
+Para cobertura pelo convênio, consultar as regras do plano.
+
+== Telemedicina ==
+A clínica oferece teleconsultas para retornos e acompanhamentos.
+Disponível para todos os convênios que autorizarem, e para particular.
+Acesso via aplicativo ou link enviado por e-mail/WhatsApp.

@@ -1,0 +1,133 @@
+from langchain_ollama import ChatOllama
+from langchain_core.messages import (
+    HumanMessage,
+    SystemMessage,
+    ToolMessage,
+)
+import requests
+
+from rag.tools import create_tools
+
+
+class AgenticRAG:
+
+    def __init__(
+        self,
+        retriever,
+        model="llama3.2:3b",  # melhor estabilidade que gemma em muitos setups
+        temperature=0.0,
+        api_url="http://localhost:11434",
+    ):
+
+        self.api_url = api_url
+
+        # 🔥 importante: evita streaming instável
+        self.llm = ChatOllama(
+            model=model,
+            temperature=temperature,
+            base_url=api_url,
+            streaming=False,
+            request_timeout=300  # 🔥 importante
+        )
+
+        self.tools, self.search_engine = create_tools(retriever)
+
+        self.agent = self.llm.bind_tools(self.tools)
+
+    def check_health(self) -> bool:
+        """
+        Verifica se o Ollama está acessível.
+        """
+        try:
+            response = requests.get(
+                f"{self.api_url}/api/tags",
+                timeout=3
+            )
+            return response.status_code == 200
+        except Exception:
+            return False
+
+    # 🔥 REMOVIDO async (isso aqui estabiliza 80% dos bugs)
+    def query(self, question: str, max_iterations: int = 5):
+
+        self.search_engine.reset_sources()
+
+        system_prompt = """
+        You are a research assistant.
+
+        Use semantic_search whenever you need information.
+
+        You may perform multiple searches.
+
+        Always use retrieved context.
+
+        If nothing is found, say explicitly.
+        """
+
+        messages = [
+            SystemMessage(content=system_prompt),
+            HumanMessage(content=question),
+        ]
+
+        for iteration in range(max_iterations):
+
+            # 🔥 SYNC invoke (evita RemoteProtocolError)
+            response = self.agent.invoke(messages)
+
+            messages.append(response)
+
+            print(response.content)
+
+            # 🔴 FINAL ANSWER
+            if not response.tool_calls:
+
+                return {
+                    "answer": response.content,
+                    "sources": self.search_engine.get_sources(),
+                }
+
+            # 🔧 TOOL EXECUTION LOOP
+            for tool_call in response.tool_calls:
+
+                tool_name = tool_call["name"]
+                tool_args = tool_call["args"]
+
+                print("TOOL CALL:")
+                print(tool_call)
+                print("ARGS:")
+                print(tool_args)
+                print(type(tool_args))
+
+                print(f"[Iteration {iteration + 1}] Calling {tool_name}")
+
+                result = None
+
+                for tool in self.tools:
+                    if tool.name == tool_name:
+                        if (
+                                isinstance(tool_args, dict)
+                                and "query" in tool_args
+                                and isinstance(tool_args["query"], dict)
+                        ):
+                            query_obj = tool_args["query"]
+
+                            if "value" in query_obj:
+                                tool_args["query"] = query_obj["value"]
+
+                        result = tool.invoke(tool_args)
+                        break
+
+                if result is None:
+                    result = f"Unknown tool: {tool_name}"
+
+                messages.append(
+                    ToolMessage(
+                        content=result,
+                        tool_call_id=tool_call["id"],
+                    )
+                )
+
+        return {
+            "answer": "Maximum iterations reached.",
+            "sources": self.search_engine.get_sources(),
+        }

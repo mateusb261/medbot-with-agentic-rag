@@ -1,0 +1,33 @@
+AGENDAMENTO DE CONSULTAS — CLÍNICA SAÚDE INTEGRAL
+
+== Como agendar uma consulta ==
+Para agendar uma consulta, o paciente pode:
+1. Ligar para (92) 3200-0000, de segunda a sexta, das 7h às 18h, e sábados das 7h às 12h.
+2. Usar o aplicativo "Saúde Integral" disponível para Android e iOS.
+3. Acessar o site www.saudeintegral.com.br e utilizar o botão "Agendar Consulta".
+4. Comparecer pessoalmente à recepção com documento de identidade e cartão do plano de saúde.
+
+== Cancelamento e remarcação ==
+Cancelamentos devem ser feitos com pelo menos 24 horas de antecedência para evitar cobrança de taxa de ausência.
+Para remarcar, entre em contato pelos mesmos canais de agendamento.
+Pacientes que faltam a mais de 3 consultas sem aviso podem ter o cadastro suspenso temporariamente.
+
+== Documentos necessários ==
+- Documento de identidade com foto (RG, CNH ou passaporte)
+- Cartão do plano de saúde (se for convênio)
+- Pedido médico (para exames e especialidades que exigem encaminhamento)
+- Cartão do SUS (para atendimento pelo SUS)
+
+== Tempo de espera ==
+O tempo médio de espera para consultas de clínica geral é de 3 dias úteis.
+Para especialidades como cardiologia e ortopedia, a espera pode ser de até 10 dias úteis.
+Consultas de urgência são atendidas no mesmo dia, mediante triagem.
+
+== Horário de funcionamento ==
+Segunda a sexta: 7h às 20h
+Sábado: 7h às 13h
+Domingo e feriados: plantão de urgência das 8h às 12h
+
+== Exames laboratoriais ==
+Coleta de exames laboratoriais: segunda a sábado, das 7h às 10h, em jejum se necessário.
+Resultados ficam disponíveis em 1 a 3 dias úteis no portal do paciente.

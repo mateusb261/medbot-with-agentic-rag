@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.env
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb~
+
+# ChromaDB (banco vetorial local — não versionar)
+chroma_db/
+*.sqlite3
+*.parquet
+
+# Modelos de ML (grandes demais para git)
+models/
+*.bin
+*.safetensors
+*.gguf
+*.ggml
+
+# Ollama (gerenciado pelo próprio ollama)
+.ollama/
+
+# Uploads e dados sensíveis
+data/uploads/
+*.pdf
+# Manter apenas os docs de exemplo
+!data/sample_docs/*.txt
+
+# Resultados de avaliação (gerados pelo evaluate.py)
+evaluation/eval_results_*.json
+evaluation/fig_*.png
+
+# Logs
+*.log
+logs/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.docker/
+
+# Testes
+.pytest_cache/
+.coverage
+htmlcov/

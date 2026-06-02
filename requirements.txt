@@ -1,0 +1,38 @@
+# MedBot — Dependências
+# Instalação: pip install -r requirements.txt
+
+# ---- Framework web ----
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+streamlit==1.39.0
+python-multipart==0.0.12      # upload de arquivos no FastAPI
+
+# ---- RAG Core ----
+chromadb==0.5.15              # banco vetorial local com HNSW
+sentence-transformers==3.2.1  # embeddings multilíngues (MiniLM) + cross-encoder
+
+# ---- Processamento de documentos ----
+pdfplumber==0.11.4            # extração de PDF com layout
+PyPDF2==3.0.1                 # fallback para PDF
+beautifulsoup4==4.12.3        # parsing HTML
+lxml==5.3.0                   # parser HTML rápido para BS4
+
+# ---- Utilitários ----
+requests==2.32.3              # cliente HTTP para Ollama API
+python-dotenv==1.0.1          # variáveis de ambiente
+numpy==1.26.4                 # operações vetoriais
+pydantic==2.9.2               # validação de dados (FastAPI)
+
+# ---- Avaliação ----
+ragas==0.1.21                 # métricas RAG (faithfulness, relevancy, recall)
+datasets==3.0.2               # formato de dataset para RAGAS
+
+# ---- Dev / Testes ----
+pytest==8.3.3
+pytest-asyncio==0.24.0
+httpx==0.27.2                 # cliente HTTP assíncrono para testes FastAPI
+
+# Agentic RAG
+langchain
+langchain-core
+langchain-ollama
