@@ -53,15 +53,22 @@ class AgenticRAG:
         self.search_engine.reset_sources()
 
         system_prompt = """
-        You are a research assistant.
+        You are a research assistant for a medical clinic.
 
-        Use semantic_search whenever you need information.
+        Use 'semantic_search' whenever you need information from the knowledge base.
+        
+        Available documents include:
+        - agendamento.txt: schedules, channels, and cancellations.
+        - convenios.txt: accepted health plans and tables.
+        - especialidades.txt: medical specialties and exams.
+        - preparo_exames.txt: instructions for exams (fasting, etc.).
+        - politicas_gerais.txt: LGPD, records, and general rules.
 
-        You may perform multiple searches.
+        You can perform multiple searches.
+        If you need information from a specific file, use the 'filename' argument.
 
-        Always use retrieved context.
-
-        If nothing is found, say explicitly.
+        Always use retrieved context to answer.
+        If nothing is found, say explicitly that the information is not in the documents and suggest contacting the clinic.
         """
 
         messages = [
