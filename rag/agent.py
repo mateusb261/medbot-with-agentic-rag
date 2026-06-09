@@ -111,15 +111,26 @@ class AgenticRAG:
 
                 for tool in self.tools:
                     if tool.name == tool_name:
-                        if (
-                                isinstance(tool_args, dict)
-                                and "query" in tool_args
-                                and isinstance(tool_args["query"], dict)
-                        ):
-                            query_obj = tool_args["query"]
-
-                            if "value" in query_obj:
-                                tool_args["query"] = query_obj["value"]
+                        # 🧹 LIMPEZA DE ARGUMENTOS (heurística para lidar com alucinações de formato do LLM)
+                        if isinstance(tool_args, dict):
+                            # Caso o LLM passe {'query': {'type': 'string', 'value': 'texto'}} ou similar
+                            for key in ["query", "filename"]:
+                                if key in tool_args and isinstance(tool_args[key], dict):
+                                    # Tenta extrair o valor real se estiver aninhado
+                                    nested = tool_args[key]
+                                    if "value" in nested:
+                                        tool_args[key] = nested["value"]
+                                    elif "type" in nested and len(nested) == 1:
+                                        # Se for apenas {'type': 'string'}, é um erro de geração, 
+                                        # tentamos usar a própria pergunta como fallback
+                                        if key == "query":
+                                            tool_args[key] = question
+                                    elif len(nested) > 0:
+                                        # Pega o primeiro valor string que encontrar
+                                        for k, v in nested.items():
+                                            if isinstance(v, str):
+                                                tool_args[key] = v
+                                                break
 
                         result = tool.invoke(tool_args)
                         break
