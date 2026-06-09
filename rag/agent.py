@@ -48,20 +48,32 @@ class AgenticRAG:
             return False
 
     # 🔥 REMOVIDO async (isso aqui estabiliza 80% dos bugs)
-    def query(self, question: str, max_iterations: int = 5):
+    def query(self, question: str, max_iterations: int = 5, callback_fn: callable = None):
 
         self.search_engine.reset_sources()
 
+        def report(msg):
+            if callback_fn:
+                callback_fn(msg)
+            print(msg)
+
         system_prompt = """
-        You are a research assistant.
+        You are a research assistant for a medical clinic.
 
-        Use semantic_search whenever you need information.
+        Use 'semantic_search' whenever you need information from the knowledge base.
+        
+        Available documents include:
+        - agendamento.txt: schedules, channels, and cancellations.
+        - convenios.txt: accepted health plans and tables.
+        - especialidades.txt: medical specialties and exams.
+        - preparo_exames.txt: instructions for exams (fasting, etc.).
+        - politicas_gerais.txt: LGPD, records, and general rules.
 
-        You may perform multiple searches.
+        You can perform multiple searches.
+        If you need information from a specific file, use the 'filename' argument.
 
-        Always use retrieved context.
-
-        If nothing is found, say explicitly.
+        Always use retrieved context to answer.
+        If nothing is found, say explicitly that the information is not in the documents and suggest contacting the clinic.
         """
 
         messages = [
@@ -76,7 +88,8 @@ class AgenticRAG:
 
             messages.append(response)
 
-            print(response.content)
+            if response.content:
+                report(f"Pensamento: {response.content}")
 
             # 🔴 FINAL ANSWER
             if not response.tool_calls:
@@ -92,27 +105,32 @@ class AgenticRAG:
                 tool_name = tool_call["name"]
                 tool_args = tool_call["args"]
 
-                print("TOOL CALL:")
-                print(tool_call)
-                print("ARGS:")
-                print(tool_args)
-                print(type(tool_args))
-
-                print(f"[Iteration {iteration + 1}] Calling {tool_name}")
+                report(f"Usando ferramenta '{tool_name}' com argumentos: {tool_args}")
 
                 result = None
 
                 for tool in self.tools:
                     if tool.name == tool_name:
-                        if (
-                                isinstance(tool_args, dict)
-                                and "query" in tool_args
-                                and isinstance(tool_args["query"], dict)
-                        ):
-                            query_obj = tool_args["query"]
-
-                            if "value" in query_obj:
-                                tool_args["query"] = query_obj["value"]
+                        # 🧹 LIMPEZA DE ARGUMENTOS (heurística para lidar com alucinações de formato do LLM)
+                        if isinstance(tool_args, dict):
+                            # Caso o LLM passe {'query': {'type': 'string', 'value': 'texto'}} ou similar
+                            for key in ["query", "filename"]:
+                                if key in tool_args and isinstance(tool_args[key], dict):
+                                    # Tenta extrair o valor real se estiver aninhado
+                                    nested = tool_args[key]
+                                    if "value" in nested:
+                                        tool_args[key] = nested["value"]
+                                    elif "type" in nested and len(nested) == 1:
+                                        # Se for apenas {'type': 'string'}, é um erro de geração, 
+                                        # tentamos usar a própria pergunta como fallback
+                                        if key == "query":
+                                            tool_args[key] = question
+                                    elif len(nested) > 0:
+                                        # Pega o primeiro valor string que encontrar
+                                        for k, v in nested.items():
+                                            if isinstance(v, str):
+                                                tool_args[key] = v
+                                                break
 
                         result = tool.invoke(tool_args)
                         break

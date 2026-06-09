@@ -15,9 +15,9 @@ class SemanticSearchTool:
         """
         self.all_chunks = []
 
-    def search(self, query: str) -> str:
+    def search(self, query: str, filename: str = None) -> str:
 
-        chunks = self.retriever.retrieve(query)
+        chunks = self.retriever.retrieve(query, filter_filename=filename)
 
         # Acumula os resultados para posterior exibição
         self.all_chunks.extend(chunks)
@@ -57,11 +57,12 @@ def create_tools(retriever):
     search_engine = SemanticSearchTool(retriever)
 
     @tool
-    def semantic_search(query: str) -> str:
+    def semantic_search(query: str, filename: str = None) -> str:
         """
         Busca informações na base vetorial.
         Use quando precisar consultar documentos.
+        Pode filtrar por um arquivo específico usando o argumento 'filename'.
         """
-        return search_engine.search(query)
+        return search_engine.search(query, filename=filename)
 
     return [semantic_search], search_engine
