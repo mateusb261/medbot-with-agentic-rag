@@ -1,0 +1,242 @@
+Projeto: Micro SaaS ou IA Vertical com Agentic RAG / LLM Wiki 
+O projeto consiste no desenvolvimento de uma aplicação inteligente voltada a um nicho específico, utilizando uma base de conhecimento própria e modelos de linguagem abertos. A solução pode seguir uma das seguintes abordagens: 
+1. Agentic RAG: um sistema em que o LLM atua como agente, podendo decidir quando buscar informações, quais ferramentas utilizar, como decompor a pergunta e como gerar a resposta final. 
+2. LLM Wiki: uma base de conhecimento inteligente, organizada em formato consultável, explicável e navegável, na qual o LLM utiliza documentos, páginas, artigos ou registros estruturados para responder perguntas sobre um domínio específico. 
+A proposta deve ir além de um chatbot genérico, apresentando uma solução aplicada a um problema real. 
+Categorias possíveis de projeto 
+1. Micro SaaS com Agentic RAG ou LLM Wiki 
+Uma aplicação enxuta voltada a um nicho específico, com interface de usuário, cujo núcleo de inteligência utiliza uma base de conhecimento conectada a um LLM. 
+A aplicação pode usar: 
+● RAG clássico; 
+● Agentic RAG; 
+● LLM Wiki; 
+● ferramentas auxiliares acionadas pelo agente; 
+● busca semântica combinada com regras, filtros ou navegação estruturada. Exemplos 
+● Assistente jurídico de contratos; 
+● Chatbot para e-commerce; 
+● Suporte técnico de produto; 
+● FAQ inteligente para clínicas; 
+● Tutor de estudos com apostilas; 
+● Assistente financeiro com base em documentos internos;
+● Consultor de normas técnicas; 
+● Assistente de atendimento com busca em histórico de dúvidas. 
+2. IA Vertical com Agentic RAG ou LLM Wiki 
+Um sistema especializado em um setor específico, como saúde, direito, educação, agronegócio, indústria, varejo ou setor público. 
+A solução não precisa necessariamente ter formato SaaS, mas deve possuir uma base de conhecimento organizada e um mecanismo inteligente de consulta, raciocínio ou geração de respostas. 
+Exemplos 
+● Motor de busca semântica de laudos médicos; 
+● Análise de editais públicos; 
+● Indexação e consulta de manuais industriais; 
+● Assistente agrícola regional; 
+● Wiki inteligente de procedimentos internos; 
+● Assistente para normas regulatórias; 
+● Sistema de apoio à tomada de decisão em um domínio específico. 
+Requisitos técnicos obrigatórios 
+1. Base de conhecimento 
+O projeto deve possuir uma base de conhecimento própria, construída a partir de documentos ou dados relacionados ao domínio escolhido. 
+A base pode conter: 
+● PDFs; 
+● arquivos TXT; 
+● páginas HTML; 
+● documentos Markdown; 
+● planilhas; 
+● manuais; 
+● artigos; 
+● FAQs; 
+● registros internos; 
+● documentos estruturados ou semiestruturados.
+É obrigatório justificar a escolha dos documentos e explicar por que eles são relevantes para o problema. 
+2. Ingestão e pré-processamento 
+O sistema deve implementar uma etapa de ingestão e preparação dos dados. Essa etapa deve incluir: 
+● carregamento dos documentos; 
+● limpeza textual; 
+● remoção de ruídos; 
+● tratamento de metadados; 
+● divisão dos documentos em partes menores, quando necessário. 
+3. Chunking ou estruturação da informação O grupo deve justificar a estratégia utilizada para organizar a base de conhecimento. 
+Em projetos baseados em RAG, deve ser definida uma estratégia de chunking, considerando: 
+● tamanho dos chunks; 
+● sobreposição entre chunks; 
+● preservação de contexto; 
+● separação por seções, tópicos ou páginas. 
+Em projetos baseados em LLM Wiki, também será aceita uma estruturação por: 
+● páginas; 
+● tópicos; 
+● categorias; 
+● entidades; 
+● seções; 
+● relações entre conteúdos; 
+● links internos entre documentos. 
+O importante é que a informação esteja organizada de forma consultável e coerente. 
+4. Embeddings e recuperação de informação O projeto deve utilizar algum mecanismo de busca ou recuperação de informação.
+Podem ser usados: 
+● embeddings semânticos; 
+● busca vetorial; 
+● busca híbrida; 
+● busca por palavras-chave; 
+● filtros por metadados; 
+● re-ranking; 
+● grafo de conhecimento; 
+● navegação por tópicos; 
+● recuperação baseada em ferramentas. 
+Para embeddings, recomenda-se o uso de modelos abertos, como: 
+● nomic-embed-text; 
+● mxbai-embed-large; 
+● sentence-transformers; 
+● all-MiniLM; 
+● bge-small; 
+● bge-large. 
+Para armazenamento, podem ser usados: 
+● ChromaDB; 
+● Qdrant; 
+● FAISS; 
+● Weaviate; 
+● SQLite com embeddings; 
+● PostgreSQL com pgvector; 
+● outro mecanismo justificado pelo grupo. 
+5. Agentic RAG ou LLM Wiki 
+O projeto deve implementar pelo menos uma das abordagens abaixo. 
+Opção A — Agentic RAG 
+O sistema deve utilizar um LLM com comportamento de agente, capaz de tomar decisões durante o processo de resposta. 
+O agente pode, por exemplo: 
+● decidir quando consultar a base de conhecimento;
+● decompor uma pergunta complexa em subperguntas; 
+● escolher entre diferentes ferramentas; 
+● consultar documentos específicos; 
+● refinar a busca quando a primeira recuperação for insuficiente; 
+● validar se a resposta foi sustentada pelos documentos; 
+● indicar quando não encontrou informação suficiente. 
+Exemplos de ferramentas do agente 
+● ferramenta de busca vetorial; 
+● ferramenta de busca por palavra-chave; 
+● ferramenta de consulta a banco de dados; 
+● ferramenta de sumarização; 
+● ferramenta de cálculo; 
+● ferramenta de consulta a documentos específicos; 
+● ferramenta de geração de citações; 
+● ferramenta de validação da resposta. 
+O grupo deve explicar quais ferramentas o agente possui e em quais situações ele deve utilizá-las. 
+Opção B — LLM Wiki 
+O sistema deve funcionar como uma wiki inteligente baseada em LLM. 
+A LLM Wiki deve permitir que o usuário consulte uma base de conhecimento organizada por tópicos, páginas ou documentos. 
+A solução pode incluir: 
+● páginas temáticas; 
+● sumários automáticos; 
+● navegação por categorias; 
+● perguntas e respostas sobre cada página; 
+● links entre conteúdos relacionados; 
+● geração de respostas com base nas páginas da wiki; 
+● citações ou referências aos trechos utilizados; 
+● atualização ou expansão da base de conhecimento. 
+O grupo deve explicar como a wiki foi organizada e como o LLM utiliza essa estrutura para responder. 
+6. Modelo de linguagem aberto
+É obrigatório o uso de ao menos um LLM open-source ou self-hosted. O grupo deve justificar a escolha do modelo em relação ao domínio da aplicação. Exemplos de modelos: 
+● Llama; 
+● Mistral; 
+● Qwen; 
+● Gemma; 
+● Phi; 
+● DeepSeek open-source; 
+● modelos disponíveis via Ollama; 
+● modelos disponíveis no HuggingFace. 
+A justificativa deve considerar aspectos como: 
+● tamanho do modelo; 
+● desempenho esperado; 
+● custo computacional; 
+● idioma; 
+● domínio da aplicação; 
+● possibilidade de execução local; 
+● qualidade das respostas. 
+7. Geração de respostas 
+O sistema deve gerar respostas utilizando o LLM escolhido, com base na informação recuperada da base de conhecimento. 
+As respostas devem: 
+● ser coerentes; 
+● responder diretamente à pergunta do usuário; 
+● evitar alucinações; 
+● indicar quando não houver informação suficiente; 
+● usar os documentos como fonte de apoio; 
+● apresentar referências, trechos ou documentos utilizados, sempre que possível. 
+8. Interface ou API 
+O sistema deve ser utilizável por alguém externo ao grupo. 
+A solução deve possuir ao menos uma das opções abaixo:
+● interface web com Streamlit; 
+● interface com Gradio; 
+● aplicação com Next.js; 
+● aplicação com Flask + HTML; 
+● aplicação com FastAPI; 
+● API REST documentada; 
+● outro formato funcional justificado. 
+A interface ou API deve permitir que o usuário consulte o sistema de maneira simples. 
+Critérios de avaliação 
+1. Definição do problema e domínio — 1,0 ponto 
+Avalia a clareza na escolha do problema, a justificativa do domínio e a relevância prática da solução. 
+Critérios observados: 
+● problema bem definido; 
+● público-alvo identificado; 
+● domínio claramente delimitado; 
+● relevância prática da aplicação. 
+2. Construção da base de conhecimento — 1,5 ponto Avalia a qualidade da base de conhecimento utilizada no projeto. 
+Critérios observados: 
+● documentos adequados ao domínio; 
+● fonte dos dados bem explicada; 
+● limpeza e pré-processamento dos textos; 
+● estratégia de chunking ou estruturação da wiki; 
+● organização dos dados para consulta. 
+3. Pipeline inteligente com Agentic RAG ou LLM Wiki — 2,5 pontos
+Avalia o funcionamento do núcleo inteligente da aplicação. 
+Critérios observados: 
+● recuperação correta de informações; 
+● integração com LLM aberto; 
+● uso adequado de embeddings, busca ou estruturação da informação; ● capacidade do agente ou da wiki de responder com base nos documentos; ● coerência das respostas; 
+● tratamento de perguntas sem resposta na base; 
+● uso de ferramentas, no caso de Agentic RAG; 
+● organização temática, no caso de LLM Wiki. 
+4. Modelo de linguagem e justificativa técnica — 1,0 ponto 
+Avalia a escolha e integração do modelo de linguagem. 
+Critérios observados: 
+● uso de LLM open-source ou self-hosted; 
+● justificativa da escolha do modelo; 
+● adequação ao domínio; 
+● integração funcional com o sistema; 
+● explicação das limitações do modelo. 
+5. Interface ou usabilidade — 1,0 ponto Avalia se a solução pode ser utilizada por alguém externo ao grupo. Critérios observados: 
+● interface funcional; 
+● fluxo compreensível; 
+● entrada de perguntas clara; 
+● exibição adequada das respostas; 
+● apresentação das fontes ou documentos consultados; 
+● API documentada, quando aplicável. 
+6. Avaliação da solução — 1,5 ponto
+Avalia se o grupo testou e analisou a qualidade do sistema. 
+Critérios observados: 
+● métricas de recuperação; 
+● avaliação manual das respostas; 
+● comparação entre perguntas fáceis e difíceis; 
+● análise de falhas; 
+● exemplos de perguntas respondidas corretamente; 
+● exemplos de casos em que o sistema falhou; 
+● uso opcional de métricas como RAGAS, precisão, recall, faithfulness ou relevância da resposta. 
+7. Documentação e repositório — 1,0 ponto Avalia a organização do projeto e a documentação. 
+O README deve conter: 
+● descrição do problema; 
+● arquitetura da solução; 
+● tecnologias utilizadas; 
+● instruções de instalação; 
+● instruções de execução; 
+● exemplos de uso; 
+● decisões técnicas; 
+● limitações conhecidas; 
+● divisão das tarefas entre os integrantes, se aplicável. 
+O código deve estar organizado e comentado. 
+8. Apresentação e demonstração ao vivo — 1,5 ponto Avalia a apresentação final do projeto. 
+Critérios observados: 
+● demonstração funcionando em tempo real; 
+● clareza na explicação da arquitetura; 
+● justificativa das escolhas técnicas; 
+● exemplos reais de uso; 
+● capacidade de responder perguntas técnicas; 
+● explicação das limitações e possíveis melhorias.
+Total: 10,0 pontos 
+Critério Pontuaçã 
+o 
+Definição do problema e domínio 1,0 Construção da base de conhecimento 1,5 Pipeline inteligente com Agentic RAG ou LLM Wiki 2,5 Modelo de linguagem e justificativa técnica 1,0 Interface ou usabilidade 1,0 Avaliação da solução 1,5 Documentação e repositório 1,0 Apresentação e demonstração ao vivo 1,5 Total 10,0
