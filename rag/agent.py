@@ -48,9 +48,14 @@ class AgenticRAG:
             return False
 
     # 🔥 REMOVIDO async (isso aqui estabiliza 80% dos bugs)
-    def query(self, question: str, max_iterations: int = 5):
+    def query(self, question: str, max_iterations: int = 5, callback_fn: callable = None):
 
         self.search_engine.reset_sources()
+
+        def report(msg):
+            if callback_fn:
+                callback_fn(msg)
+            print(msg)
 
         system_prompt = """
         You are a research assistant for a medical clinic.
@@ -83,7 +88,8 @@ class AgenticRAG:
 
             messages.append(response)
 
-            print(response.content)
+            if response.content:
+                report(f"Pensamento: {response.content}")
 
             # 🔴 FINAL ANSWER
             if not response.tool_calls:
@@ -99,13 +105,7 @@ class AgenticRAG:
                 tool_name = tool_call["name"]
                 tool_args = tool_call["args"]
 
-                print("TOOL CALL:")
-                print(tool_call)
-                print("ARGS:")
-                print(tool_args)
-                print(type(tool_args))
-
-                print(f"[Iteration {iteration + 1}] Calling {tool_name}")
+                report(f"Usando ferramenta '{tool_name}' com argumentos: {tool_args}")
 
                 result = None
 

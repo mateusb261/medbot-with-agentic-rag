@@ -232,8 +232,13 @@ if prompt := st.chat_input("Digite sua pergunta..."):
 
             retr.top_k = top_k
 
-            with st.spinner("Consultando agente..."):
-                result = agent.query(prompt)
+            # Container para exibir o raciocínio do agente em tempo real
+            with st.status("🤖 Agente pensando...", expanded=True) as status:
+                def update_status(msg):
+                    st.write(msg)
+                
+                result = agent.query(prompt, callback_fn=update_status)
+                status.update(label="✅ Pesquisa concluída!", state="complete", expanded=False)
 
             answer = result["answer"]
             chunks = result["sources"]
